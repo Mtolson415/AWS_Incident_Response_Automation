@@ -20,3 +20,12 @@ A suspicious action is detected, such as:
 
 ## Why this matters
 Automated incident response reduces response time, limits blast radius, and enforces consistent handling of security events.
+
+## Current status and learning guides
+
+README-only incident-response concept; no Lambda, EventBridge, IAM, infrastructure, or tests are implemented.
+
+- [Documentation and options](docs/README.md)
+- [Review, risks, and completion sequence](docs/PROJECT-REVIEW.md)
+
+Maintain these guides with changes to setup, APIs, dependencies, decisions, and measured results.
