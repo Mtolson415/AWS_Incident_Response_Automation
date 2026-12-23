@@ -1,31 +1,28 @@
 # AWS Incident Response Automation
 
-## What this project is
-This project documents a simple incident response workflow in AWS using native services.
+**Architecture study · Response** · [Review the monitoring design](https://github.com/Mtolson415/aws_secmon_stack)
 
-## Example incident
-A suspicious action is detected, such as:
-- Root account usage
-- High-severity GuardDuty finding
-- Unauthorized API activity
+Trace a high-severity GuardDuty finding from detection to a proposed response. The first goal is to notify an operator and preserve an audit trail.
 
-## How the response works
-1. A security event is detected (GuardDuty or Security Hub)
-2. EventBridge captures the event
-3. A Lambda function is triggered
-4. The response:
-   - Sends a notification (SNS or email)
-   - Tags the affected resource
-   - Records the action for audit purposes
+```mermaid
+flowchart LR
+  A[GuardDuty finding] --> B[EventBridge rule]
+  B --> C[Lambda handler]
+  C --> D[SNS notification]
+  C --> E[Audit record]
+```
 
-## Why this matters
-Automated incident response reduces response time, limits blast radius, and enforces consistent handling of security events.
+## Walk through a finding
 
-## Current status and learning guides
+1. Match a finding against the intended account, region and severity criteria.
+2. Check the finding ID to avoid sending duplicate notifications.
+3. Record the affected resource and notify the operator. Treat resource tagging as an optional, separately authorized action.
+4. Test a matching event, an unrelated event and a replay. Compare the notification count and audit records.
 
-README-only incident-response concept; no Lambda, EventBridge, IAM, infrastructure, or tests are implemented.
+**Scope** · This is a design exercise. The Lambda function, EventBridge rule, IAM policies and automated tests remain unimplemented.
 
-- [Documentation and options](docs/README.md)
-- [Review, risks, and completion sequence](docs/PROJECT-REVIEW.md)
+[Documentation and options](docs/README.md) · [Risks and next steps](docs/PROJECT-REVIEW.md)
 
-Maintain these guides with changes to setup, APIs, dependencies, decisions, and measured results.
+---
+
+[Michael Tolson](https://github.com/Mtolson415) · [Portfolio](https://miketolson.com/)
